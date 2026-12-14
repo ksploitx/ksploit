@@ -13,9 +13,9 @@
 
 _Full-stack developer & AI engineer — security · machine learning · scalable architecture_
 
-[![Live on Cloudflare](https://img.shields.io/badge/LIVE-ksploitx.pages.dev-00ff88?style=for-the-badge&logo=cloudflare&logoColor=black)](https://ksploitx.pages.dev)&nbsp;&nbsp;[![Live on GitHub Pages](https://img.shields.io/badge/MIRROR-khushneetsingh.github.io-ffffff?style=for-the-badge&logo=github&logoColor=black)](https://khushneetsingh.github.io/ksploit)
+[![Live on Cloudflare](https://img.shields.io/badge/LIVE-ksploitx.pages.dev-00ff88?style=for-the-badge&logo=cloudflare&logoColor=black)](https://ksploitx.pages.dev)&nbsp;&nbsp;[![Live on GitHub Pages](https://img.shields.io/badge/MIRROR-ksploitx.github.io-ffffff?style=for-the-badge&logo=github&logoColor=black)](https://ksploitx.github.io/ksploit)
 
-[![GitHub](https://img.shields.io/badge/GitHub-KhushneetSingh-181717?style=flat-square&logo=github)](https://github.com/KhushneetSingh)&nbsp;
+[![GitHub](https://img.shields.io/badge/GitHub-ksploitx-181717?style=flat-square&logo=github)](https://github.com/ksploitx)&nbsp;
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Khushneet_Singh-0A66C2?style=flat-square&logo=linkedin)](https://linkedin.com/in/khushneet-singh)&nbsp;
 [![X](https://img.shields.io/badge/Singh0Khushneet-000000?style=flat-square&logo=x)](https://x.com/Singh0Khushneet)&nbsp;
 [![Email](https://img.shields.io/badge/Email-singhkhushneet601@gmail.com-EA4335?style=flat-square&logo=gmail)](mailto:singhkhushneet601@gmail.com)
@@ -109,7 +109,7 @@ Hit **TERMINAL_ACCESS** in the navbar to drop into the shell.
 
 ```bash
 # Clone
-git clone https://github.com/KhushneetSingh/ksploit.git
+git clone https://github.com/ksploitx/ksploit.git
 cd ksploit
 
 # Install
@@ -143,10 +143,10 @@ npm run build:gh
 
 The workflow lives at `.github/workflows/deploy-gh-pages.yml` and publishes to the `gh-pages` branch automatically.
 
-| URL                                                                            | Host             |
-| ------------------------------------------------------------------------------ | ---------------- |
-| [ksploitx.pages.dev](https://ksploitx.pages.dev)                               | Cloudflare Pages |
-| [khushneetsingh.github.io/ksploit](https://khushneetsingh.github.io/ksploit) | GitHub Pages     |
+| URL                                                              | Host             |
+| ---------------------------------------------------------------- | ---------------- |
+| [ksploitx.pages.dev](https://ksploitx.pages.dev)                 | Cloudflare Pages |
+| [ksploitx.github.io/ksploit](https://ksploitx.github.io/ksploit) | GitHub Pages     |
 
 ---
 
