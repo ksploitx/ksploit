@@ -55,7 +55,7 @@ export default function Contact() {
     <>
       <section
         id="contact"
-        className="py-20 px-6 md:px-12 lg:px-24 bg-surface-container"
+        className="py-20 px-6 md:px-12 lg:px-24 bg-surface-container overflow-x-hidden"
       >
         <div className="max-w-5xl mx-auto">
           {/* ── Two Column Layout ── */}
@@ -94,10 +94,10 @@ export default function Contact() {
               >
                 <a
                   href={`mailto:${email}`}
-                  className="relative inline-flex items-center gap-3 px-6 py-3 bg-surface border border-border hover:border-accent/40 transition-colors duration-200 group"
+                  className="relative inline-flex items-center gap-3 px-5 sm:px-6 py-3 max-w-full bg-surface border border-border hover:border-accent/40 transition-colors duration-200 group"
                 >
-                  <Mail size={16} className="text-accent" />
-                  <span className="font-mono text-sm text-foreground/80 group-hover:text-accent transition-colors">
+                  <Mail size={16} className="text-accent shrink-0" />
+                  <span className="font-mono text-sm text-foreground/80 group-hover:text-accent transition-colors truncate">
                     {email}
                   </span>
                 </a>
@@ -175,9 +175,9 @@ export default function Contact() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ delay: 0.3, duration: 0.6 }}
-              className="w-full lg:w-auto lg:flex-shrink-0 overflow-hidden"
+              className="w-full lg:w-auto lg:flex-shrink-0 flex justify-center lg:block"
             >
-              <div className="resume-card border border-[#00ff88]/20 p-4">
+              <div className="resume-card mx-auto lg:mx-0 border border-[#00ff88]/20 p-4">
                 {/* Header */}
                 <div className="flex items-center gap-2 mb-4">
                   <FileText size={16} className="text-accent" />
