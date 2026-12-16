@@ -52,6 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
+    creator: "@Singh0Khushneet",
     title: "Khushneet Singh — KSPLOITX",
     description:
       "Full-stack developer and AI engineer building intelligent systems.",

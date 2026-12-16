@@ -14,7 +14,7 @@ export const timeline: TimelineItem[] = [
     links: [
       { label: "LinkedIn", url: "https://www.linkedin.com/in/khushneet-singh/", icon: "linkedin" },
       { label: "GitHub", url: "https://github.com/ksploitx", icon: "github" },
-      { label: "Twitter", url: "https://twitter.com/ksploitx", icon: "twitter" }
+      { label: "Twitter", url: "https://x.com/Singh0Khushneet", icon: "twitter" }
     ]
   },
   {
