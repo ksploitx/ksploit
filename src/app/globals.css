@@ -799,7 +799,7 @@ body {
 @media (max-width: 767px) {
   .syslog-timeline-line {
     left: 16px;
-    transform: none;
+    transform: translateX(-0.5px);
   }
 }
 
@@ -856,7 +856,7 @@ body {
 
 @media (max-width: 767px) {
   .syslog-card-wrapper {
-    width: calc(100% - 48px);
+    width: calc(100% - 40px);
     margin-left: 40px !important;
     margin-right: 0 !important;
     padding-left: 0 !important;
@@ -1148,6 +1148,7 @@ a:focus-visible .timeline-card {
 
 .resume-card {
   width: 280px;
+  max-width: 100%;
   background: var(--color-surface);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
