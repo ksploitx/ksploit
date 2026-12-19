@@ -125,4 +125,4 @@ Each project has: `id`, `slug`, `codename` (terminal-style all-caps label), `tit
 - Custom domain migration to `ksploitx.dev` (Porkbun) — including updating the hardcoded OG image URL in `layout.tsx` once live
 - Sitemap not yet configured (`robots.ts` has no sitemap reference)
 - README.md finalization for the repo itself
-- Continue polishing project cover images/tech badges across all 8 project entries
+- Continue polishing project cover images/tech badges across all 11 project entries
