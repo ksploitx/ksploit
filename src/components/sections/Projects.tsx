@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { projects } from "@/data/projects";
+import { projects, FEATURED_PROJECT_ID } from "@/data/projects";
 import ProjectCard from "@/components/ui/ProjectCard";
 
 function GithubIcon({ size = 28 }: { size?: number }) {
@@ -13,6 +13,9 @@ function GithubIcon({ size = 28 }: { size?: number }) {
 }
 
 export default function Projects() {
+  const featuredProject = projects.find((p) => p.id === FEATURED_PROJECT_ID);
+  const gridProjects = projects.filter((p) => p.id !== FEATURED_PROJECT_ID);
+
   return (
     <section id="projects" className="relative py-24 px-6 md:px-12 lg:px-24">
       {/* Section Header */}
@@ -37,10 +40,24 @@ export default function Projects() {
         </motion.div>
       </div>
 
-      {/* Project Cards Grid */}
+      {/* Project Cards Layout */}
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {projects.map((project, index) => (
+          {/* Featured Project (2-col span on desktop, full width on mobile) */}
+          {featuredProject && (
+            <motion.div
+              className="col-span-1 md:col-span-2"
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+            >
+              <ProjectCard project={featuredProject} featuredHighlight />
+            </motion.div>
+          )}
+
+          {/* Other Projects Grid (PadosiPronano, GreensPulse, then existing 8) */}
+          {gridProjects.map((project, index) => (
             <motion.div
               key={project.id}
               initial={{ opacity: 0, y: 40 }}
