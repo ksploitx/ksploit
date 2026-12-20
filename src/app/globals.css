@@ -391,6 +391,18 @@ body {
     0 8px 40px rgba(0, 0, 0, 0.3);
 }
 
+.project-card-featured {
+  border-color: rgba(0, 255, 136, 0.3);
+  box-shadow: 0 0 24px rgba(0, 255, 136, 0.04);
+}
+
+.project-card-featured:hover {
+  border-color: rgba(0, 255, 136, 0.55);
+  box-shadow:
+    0 0 36px rgba(0, 255, 136, 0.1),
+    0 10px 44px rgba(0, 0, 0, 0.35);
+}
+
 /* ── Project Banner ── */
 
 .project-banner {
@@ -400,6 +412,13 @@ body {
   overflow: hidden;
   background: #0a0a0a;
   border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 768px) {
+  .project-banner-featured {
+    aspect-ratio: 21 / 8;
+    max-height: 360px;
+  }
 }
 
 .project-banner-fallback {

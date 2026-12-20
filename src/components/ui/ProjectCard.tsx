@@ -16,9 +16,13 @@ function GithubIcon({ size = 16 }: { size?: number }) {
 
 interface ProjectCardProps {
   project: Project;
+  featuredHighlight?: boolean;
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({
+  project,
+  featuredHighlight = false,
+}: ProjectCardProps) {
   const statusClass =
     project.status === "DEPLOYED"
       ? "status-deployed"
@@ -37,10 +41,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           ? "IN PROGRESS"
           : "RESEARCH";
 
+  const bannerClass = featuredHighlight
+    ? "project-banner project-banner-featured"
+    : "project-banner";
+
   return (
-    <div className="project-card group">
+    <div
+      className={`project-card group${featuredHighlight ? " project-card-featured" : ""}`}
+    >
       {/* ── Banner / Thumbnail ── */}
-      <div className="project-banner">
+      <div className={bannerClass}>
         {project.coverImage ? (
           <Image
             src={getImagePath(project.coverImage)}
@@ -92,12 +102,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* ── Card Body ── */}
-      <div className="p-5 md:p-6">
-        {/* Codename + Status */}
-        <div className="flex items-center gap-3 mb-3">
+      <div className={featuredHighlight ? "p-6 md:p-8" : "p-5 md:p-6"}>
+        {/* Codename + Featured + Status */}
+        <div className="flex flex-wrap items-center gap-3 mb-3">
           <span className="font-mono text-accent text-xs glow-green tracking-widest">
             {project.codename}
           </span>
+          {featuredHighlight && (
+            <span className="font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border border-accent-cyan/40 text-accent-cyan bg-accent-cyan/10">
+              FEATURED
+            </span>
+          )}
           <span
             className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 border ${statusClass}`}
           >
@@ -106,12 +121,20 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
 
         {/* Title */}
-        <h3 className="font-heading text-lg md:text-xl font-bold text-foreground mb-2 group-hover:text-accent transition-colors duration-300">
+        <h3
+          className={`font-heading font-bold text-foreground mb-2 group-hover:text-accent transition-colors duration-300 ${
+            featuredHighlight ? "text-xl md:text-2xl" : "text-lg md:text-xl"
+          }`}
+        >
           {project.title}
         </h3>
 
         {/* Description */}
-        <p className="text-muted-light text-sm leading-relaxed mb-5">
+        <p
+          className={`text-muted-light leading-relaxed mb-5 ${
+            featuredHighlight ? "text-sm md:text-base max-w-4xl" : "text-sm"
+          }`}
+        >
           {project.description}
         </p>
 
