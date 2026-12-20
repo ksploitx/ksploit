@@ -1,6 +1,62 @@
 import { Project } from "@/types";
 
+export const FEATURED_PROJECT_ID = "skilld";
+
 export const projects: Project[] = [
+  {
+    id: "skilld",
+    slug: "skilld",
+    codename: "SKILLD",
+    title: "Skilld",
+    description:
+      "Browser extension and Mac menubar app that reads what you type into Claude or ChatGPT and suggests or injects the right skill file (from skills.sh or GitHub) before you hit enter. Includes an auto-suggest toggle and rewrites messages so the AI understands them more clearly.",
+    longDescription:
+      "Browser extension and Mac menubar app that reads what you type into Claude or ChatGPT and suggests or injects the right skill file from skills.sh or GitHub before you hit enter. Has an auto-suggest toggle and rewrites messages so the AI understands them more clearly.",
+    // TODO: Replace with actual repo tech stack once confirmed.
+    tech: ["TODO"],
+    // TODO: Add githubUrl, liveUrl, and coverImage once available.
+    featured: true,
+    status: "WIP",
+  },
+  {
+    id: "padosipro-nano",
+    slug: "padosipro-nano",
+    codename: "PADOSIPRO_NANO",
+    title: "PadosiPronano",
+    description:
+      "Household lifestyle management service with a FastAPI backend and Flutter mobile app. Residents submit what the household needs and a dedicated lifestyle manager gets it done.",
+    longDescription:
+      "PadosiPro-nano is a web and mobile lifestyle management application pairing an async FastAPI backend with a Flutter mobile client. Uses SQLite for storage, Redis for OTP resend cooldowns, JWT auth with bcrypt, Mailpit for local OTP emails, and Docker Compose for running the backend.",
+    tech: ["Flutter", "Dart", "FastAPI", "Python", "SQLite", "Redis", "Docker"],
+    githubUrl: "https://github.com/ksploitx/PadosiPro-nano",
+    // TODO: Add liveUrl and coverImage if/when available.
+    featured: false,
+    status: "DEVELOPED",
+  },
+  {
+    id: "greenspulse",
+    slug: "greenspulse",
+    codename: "GREENSPULSE",
+    title: "GreensPulse",
+    description:
+      "Enterprise ESG management platform for tracking emissions, CSR activities, compliance audits, gamified employee challenges, and AI-powered reporting from one dashboard.",
+    longDescription:
+      "EcoSphere (internally Green-Pulse) is a full-stack enterprise ESG management platform for tracking, reporting, and improving Environmental, Social, and Governance performance across departments. Built with a Next.js 16, TypeScript, Tailwind CSS v4, and Recharts frontend backed by FastAPI, Prisma, and PostgreSQL.",
+    tech: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "FastAPI",
+      "Python",
+      "Prisma",
+      "PostgreSQL",
+      "Recharts",
+    ],
+    githubUrl: "https://github.com/mro-nerd/green-pulse",
+    // TODO: Add liveUrl and coverImage if/when available.
+    featured: false,
+    status: "DEVELOPED",
+  },
   {
     id: "weave",
     slug: "weave",
