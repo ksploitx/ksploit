@@ -8,8 +8,11 @@ export interface Project {
   tech: string[];
   githubUrl?: string;
   liveUrl?: string;
+  youtubeUrl?: string;
   coverImage?: string;
+  coverImages?: string[];
   containImage?: boolean;
+  ambientBackdrop?: boolean;
   featured: boolean;
   status: "DEPLOYED" | "WIP" | "ARCHIVED" | "DEVELOPED";
 }
