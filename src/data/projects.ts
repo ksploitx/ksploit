@@ -38,6 +38,7 @@ export const projects: Project[] = [
       "PadosiPro-nano is a web and mobile lifestyle management application pairing an async FastAPI backend with a Flutter mobile client. Uses SQLite for storage, Redis for OTP resend cooldowns, JWT auth with bcrypt, Mailpit for local OTP emails, and Docker Compose for running the backend.",
     tech: ["Flutter", "Dart", "FastAPI", "Python", "SQLite", "Redis", "Docker"],
     githubUrl: "https://github.com/ksploitx/PadosiPro-nano",
+    youtubeUrl: "https://youtu.be/pwDvc-RtCT0",
     coverImage: "/images/projects/cover-padosipro-nano.jpg",
     ambientBackdrop: true,
     featured: false,
