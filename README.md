@@ -34,25 +34,27 @@ _Full-stack developer & AI engineer — security · machine learning · scalable
 A premium developer portfolio with a **dark hacker-terminal aesthetic** — built to look like a system you're not supposed to be inside.
 
 - 🖥️ **Matrix rain** canvas animation on the hero
-- ⌨️ **Interactive terminal overlay** with 9+ commands (`sudo hire khushneet` included)
-- 📜 **Scroll-driven animations** — no page transitions, pure reveal
-- 🎯 **Zero border-radius** — sharp edges, zero compromise
-- 🌐 **Dual-deployed** — Cloudflare Pages (primary) + GitHub Pages (mirror)
+- ⌨️ **Interactive terminal overlay** with 9 commands (`sudo hire khushneet` included)
+- 🗂️ **Featured & interactive project cards** with screenshot carousels, ambient backdrops, and YouTube demo links
+- 📜 **Scroll-driven animations** — staggered section reveals across projects, experience, skills, about, and contact
+- 🎯 **Zero border-radius** — sharp edges, scanline overlay, zero compromise
+- 🌐 **Dual-deployed** — static export to Cloudflare Pages (primary) + GitHub Pages (mirror)
 - 📱 **Mobile-first** responsive across all viewports
 
 ---
 
 ## ✦ Tech Stack
 
-| Layer      | Technology                         |
-| ---------- | ---------------------------------- |
-| Framework  | Next.js 16 (App Router)            |
-| Language   | TypeScript (strict mode)           |
-| Styling    | Tailwind CSS v4                    |
-| Animations | Framer Motion 12                   |
-| Icons      | Lucide React                       |
-| Fonts      | Space Grotesk · Inter · Geist Mono |
-| Deployment | Cloudflare Pages · GitHub Pages    |
+| Layer      | Technology                                     |
+| ---------- | ---------------------------------------------- |
+| Framework  | Next.js 16 (App Router, static export)         |
+| UI Library | React 19                                       |
+| Language   | TypeScript (strict mode)                       |
+| Styling    | Tailwind CSS v4                                |
+| Animations | Framer Motion 12                               |
+| Icons      | Lucide React · Devicon · Simple Icons          |
+| Fonts      | Space Grotesk · Inter · Geist Mono             |
+| Deployment | Cloudflare Pages · GitHub Pages                |
 
 ---
 
@@ -63,26 +65,34 @@ src/
 ├── app/
 │   ├── layout.tsx            # Global fonts, metadata, OG tags
 │   ├── page.tsx              # Assembles all sections
-│   └── globals.css           # Design system, grid bg, scanlines
+│   ├── globals.css           # Design system (@theme inline), grid bg, scanlines
+│   ├── icon.tsx              # Dynamic 96×96 monogram favicon (force-static)
+│   ├── apple-icon.tsx        # Dynamic Apple touch icon (force-static)
+│   └── robots.ts             # Crawler rules (force-static)
 ├── components/
 │   ├── Navbar.tsx            # Transparent → blur navbar + terminal btn
 │   ├── sections/
 │   │   ├── Hero.tsx          # Full viewport hero with matrix rain
-│   │   ├── Projects.tsx      # Sticky scroll card deck
+│   │   ├── Projects.tsx      # Featured highlight + project card grid
+│   │   ├── Experience.tsx    # Work experience timeline
 │   │   ├── Skills.tsx        # Staggered typewriter skill grid
 │   │   ├── About.tsx         # Timeline with alternating cards
 │   │   └── Contact.tsx       # Resume download + social links
 │   └── ui/
 │       ├── Terminal.tsx       # Full-screen terminal overlay
-│       ├── ProjectCard.tsx    # Project display card
+│       ├── ProjectCard.tsx    # Card w/ gallery carousel & demo links
 │       ├── SkillBadge.tsx     # Individual skill badge
 │       └── SectionWrapper.tsx # Scroll-reveal wrapper
 ├── data/
-│   ├── projects.ts           # Project entries
+│   ├── projects.ts           # Project entries (11 projects)
+│   ├── experience.ts         # Experience entries
 │   ├── skills.ts             # Skill categories
+│   ├── skillIcons.ts         # Tech/skill icon URL mappings
 │   └── about.ts              # Timeline items
-└── types/
-    └── index.ts              # TypeScript interfaces
+├── types/
+│   └── index.ts              # TypeScript interfaces
+└── utils/
+    └── basePath.ts           # Asset path helper for NEXT_PUBLIC_BASE_PATH
 ```
 
 ---
@@ -125,11 +135,11 @@ npm run dev
 
 ### Cloudflare Pages (Primary)
 
-Connected to `main` branch. Every push auto-deploys.
+Connected to `main` branch. Every push auto-deploys as a static export (`output: "export"`).
 
 ```
 Build command:  npm run build
-Output dir:     .next
+Output dir:     out
 ```
 
 ### GitHub Pages (Mirror)
@@ -137,11 +147,11 @@ Output dir:     .next
 Static export via GitHub Actions. Triggers on every push to `main`.
 
 ```bash
-# Build static export locally (for testing)
-npm run build:gh
+# Build static export locally with subpath prefix (for testing)
+NEXT_PUBLIC_BASE_PATH=/ksploit npm run build
 ```
 
-The workflow lives at `.github/workflows/deploy-gh-pages.yml` and publishes to the `gh-pages` branch automatically.
+The workflow lives at `.github/workflows/deploy-gh-pages.yml`, adds `.nojekyll`, and publishes `./out` to the `gh-pages` branch automatically.
 
 | URL                                                              | Host             |
 | ---------------------------------------------------------------- | ---------------- |
@@ -152,15 +162,18 @@ The workflow lives at `.github/workflows/deploy-gh-pages.yml` and publishes to t
 
 ## ✦ Design Tokens
 
-| Token         | Value              |
-| ------------- | ------------------ |
-| Background    | `#131313`          |
-| Surface       | `#1a1a1a`          |
-| Accent Green  | `#00ff88`          |
-| Accent Cyan   | `#00d4ff`          |
-| Muted         | `#666666`          |
-| Grid Size     | `24px`             |
-| Border Radius | `0px` — everywhere |
+| Token             | Value              |
+| ----------------- | ------------------ |
+| Background        | `#131313`          |
+| Surface           | `#1a1a1a`          |
+| Surface Container | `#0f0f0f`          |
+| Foreground        | `#e5e5e5`          |
+| Accent Green      | `#00ff88`          |
+| Accent Cyan       | `#00d4ff`          |
+| Muted             | `#666666`          |
+| Border            | `#2a2a2a`          |
+| Grid Size         | `24px`             |
+| Border Radius     | `0px` — everywhere |
 
 ---
 

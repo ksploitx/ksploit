@@ -4,7 +4,7 @@ Guidance for AI coding agents (Cursor, Windsurf, Antigravity, etc.) working on t
 
 ## Project
 
-Personal developer portfolio for Khushneet Singh (brand: **ksploitx**). B.Tech CSE grad. Live at `ksploitx.pages.dev`, mirrored to a `github.io` URL, moving to custom domain `ksploitx.dev` (Porkbun, `og:url` already points there).
+Personal developer portfolio for Khushneet Singh (brand: **ksploitx**). B.Tech CSE grad. Live at `ksploitx.pages.dev`, mirrored to a `github.io` URL, planning migration to custom domain `ksploitx.dev` (Porkbun; `og:url` still points to `ksploitx.pages.dev`).
 
 ## Stack (confirmed versions)
 
@@ -30,10 +30,11 @@ src/
     robots.ts
   components/
     Navbar.tsx
-    sections/            # Hero, About, Skills, Projects, Contact
+    sections/            # Hero, About, Experience, Skills, Projects, Contact
     ui/                  # ProjectCard, SectionWrapper, SkillBadge, Terminal
   data/
     projects.ts          # project entries — see below
+    experience.ts        # work experience entries
     about.ts
     skills.ts
     skillIcons.ts
@@ -99,18 +100,21 @@ Implications for any code change:
 
 ## Projects (`src/data/projects.ts`) — current full list
 
-Eight projects currently defined (memory/docs elsewhere may be stale — this is the live list):
+Eleven projects currently defined:
 
-1. **Weave** — multi-agent LLM orchestration (FastAPI, LangGraph, Celery, Redis, Postgres) — DEVELOPED
-2. **Data Sanity** — RAG-ready dataset pipeline (LangChain, FastAPI, pgvector, Exa) — WIP
-3. **AutoLingo** — Flutter localization CLI, published on pub.dev (Dart) — DEPLOYED
-4. **ACE (Autism Care EcoSystem)** — Flutter/Supabase clinician-parent app w/ AI assessments — DEVELOPED
-5. **Workbench RBAC** — role/permission admin panel (Next.js 14, TS, Tailwind) — DEVELOPED
-6. **Support Ticket Classifier** — hybrid rule+ML+LLM ticket classifier (Python, scikit-learn, Next.js, Docker) — DEVELOPED
-7. **KSPLOITX Portfolio** — this repo itself, listed as its own project entry — DEPLOYED
-8. **Pi Sentinel** — Raspberry Pi network vuln scanner w/ CVE matching — DEPLOYED
+1. **Skilld** — macOS menubar app + browser extension for AI skill injection (Swift, SwiftUI, FastAPI, TypeScript, Postgres, Redis, Docker) — WIP
+2. **PadosiPronano** — household lifestyle management app (Flutter, Dart, FastAPI, SQLite, Redis, Docker) — DEVELOPED (YouTube demo linked)
+3. **GreensPulse** — enterprise ESG management platform (Next.js, TypeScript, Tailwind, FastAPI, Prisma, Postgres, Recharts) — DEVELOPED (gallery + YouTube demo)
+4. **Weave** — multi-agent LLM orchestration (FastAPI, LangGraph, Celery, Redis, Postgres) — DEVELOPED
+5. **Data Sanity** — RAG-ready dataset pipeline (LangChain, FastAPI, pgvector, Exa) — WIP
+6. **AutoLingo** — Flutter localization CLI, published on pub.dev (Dart) — DEPLOYED (YouTube demo linked)
+7. **ACE (Autism Care EcoSystem)** — Flutter/Supabase clinician-parent app w/ AI assessments — DEVELOPED (YouTube demo TODO)
+8. **Workbench RBAC** — role/permission admin panel (Next.js 14, TS, Tailwind) — DEVELOPED (YouTube demo linked)
+9. **Support Ticket Classifier** — hybrid rule+ML+LLM ticket classifier (Python, scikit-learn, Next.js, Docker) — DEVELOPED
+10. **KSPLOITX Portfolio** — this repo itself, listed as its own project entry — DEPLOYED
+11. **Pi Sentinel** — Raspberry Pi network vuln scanner w/ CVE matching — DEPLOYED
 
-Each project has: `id`, `slug`, `codename` (terminal-style all-caps label), `title`, `description`, `longDescription`, `tech[]`, `githubUrl`, optional `liveUrl`, `coverImage`, `featured`, `status` (`DEPLOYED` / `DEVELOPED` / `WIP`).
+Each project has: `id`, `slug`, `codename` (terminal-style all-caps label), `title`, `description`, `longDescription`, `tech[]`, optional `githubUrl`, `liveUrl`, `youtubeUrl`, `coverImage`, `coverImages[]`, `containImage`, `ambientBackdrop`, `featured`, `status` (`DEPLOYED` / `DEVELOPED` / `WIP` / `ARCHIVED`).
 
 ## Working conventions
 
@@ -118,11 +122,11 @@ Each project has: `id`, `slug`, `codename` (terminal-style all-caps label), `tit
 - Keep the private source repo private; public deployment via Cloudflare Pages OAuth is expected and fine.
 - Prefer targeted, minimal diffs over refactors — this is a live personal site, not a greenfield project.
 - Follow existing patterns in `ProjectCard.tsx` / `SkillBadge.tsx` for any new project or skill entries (cover image + tech pills + Devicon/Simple Icons badges).
-- No `TODO`/`FIXME` comments currently exist in the codebase — if you leave incomplete work, flag it in the response to Khushneet rather than leaving silent TODOs.
+- One `TODO` comment currently exists in `src/data/projects.ts` (ACE `youtubeUrl`) — if you leave incomplete work, flag it in the response to Khushneet rather than leaving silent TODOs.
 
 ## Open workstreams (as of last check)
 
-- Custom domain migration to `ksploitx.dev` (Porkbun) — including updating the hardcoded OG image URL in `layout.tsx` once live
+- Custom domain migration to `ksploitx.dev` (Porkbun) — including updating the hardcoded `og:url` and OG image URL in `layout.tsx` once live
 - Sitemap not yet configured (`robots.ts` has no sitemap reference)
-- README.md finalization for the repo itself
+- Add ACE `youtubeUrl` once available
 - Continue polishing project cover images/tech badges across all 11 project entries
